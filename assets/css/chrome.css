@@ -151,7 +151,7 @@
   background: var(--bulb-emerald);
   box-shadow: 0 0 0.5rem 0.1rem color-mix(in srgb, var(--bulb-emerald) 60%, transparent);
 }
-.status[data-open="true"] { color: var(--ink-4); }
+.status[data-open="true"] { color: var(--fg); }
 /* Over the hero the status already sits in the hero's own footer. */
 .bar__status { transition: opacity var(--dur-3) var(--ease-out); }
 .home .bar:not(.is-solid) .bar__status { opacity: 0; visibility: hidden; }

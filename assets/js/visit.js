@@ -1,7 +1,7 @@
 // Address, hours, contact and map for one house, drawn from houses.js.
 // Whatever the house has not published yet is shown as an open slot, never
 // filled in.
-import { fullAddress, routeUrl, hoursTable, whatsappUrl, withArticle, siteUrl } from './houses.js?v=c1b08b18';
+import { fullAddress, routeUrl, hoursTable, whatsappUrl, withArticle, siteUrl } from './houses.js?v=1a305453';
 
 const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
 const NEW_TAB = '<span class="visually-hidden"> (abre em nova aba)</span>';
@@ -18,8 +18,8 @@ function hoursBlock(house) {
       <caption class="visually-hidden">Horário de funcionamento ${withArticle(house, 'de')}</caption>
       <tbody>${rows}</tbody>
     </table>
-    ${house.hours.provisional ? '<p class="visit__note">Horários provisórios, a confirmar com a casa.</p>' : ''}
     ${house.delivery ? `<p class="visit__note">${house.delivery}</p>` : ''}
+    ${house.music ? `<p class="visit__note">${house.music}</p>` : ''}
     <p class="status awning" data-status data-house="${house.id}"><span class="status__bulb"></span><span data-status-text>Horários</span></p>`;
 }
 
@@ -48,7 +48,7 @@ export function visitHtml(house, { headingLevel = 3, enter = false } = {}) {
         <${h} class="awning">Endereço</${h}>
         <address>${house.address.street}<br>${house.address.district}, ${house.address.city}, ${house.address.region}</address>
         <ul class="visit__links" role="list">
-          <li><a class="wire-link" href="${routeUrl(house)}" target="_blank" rel="noopener">${icon('i-pin')}Traçar rota<span class="visually-hidden"> até ${fullAddress(house)} no Google Maps (abre em nova aba)</span></a></li>
+          <li><a class="wire-link" href="${routeUrl(house)}" target="_blank" rel="noopener">${icon('i-pin')}Como chegar<span class="visually-hidden"> até ${fullAddress(house)} no Google Maps (abre em nova aba)</span></a></li>
           ${enter ? `<li><a class="wire-link" href="${siteUrl(house.path)}" data-go="${house.id}">${icon('i-arrow')}Entrar ${withArticle(house, 'em')}</a></li>` : ''}
         </ul>
       </div>

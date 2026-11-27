@@ -1,9 +1,9 @@
 // Famiglia Mancini page entry.
 import { initSmoothScroll, motionAllowed } from './scroll.js?v=a751db77';
-import { initStatus, initWhatsappLinks, initBar, initChapterWire, initDrawer, initAnchors } from './chrome.js?v=b854f988';
-import { initTransitions } from './transition.js?v=1215e000';
-import { initBooking } from './booking.js?v=f2fbf338';
-import { initStreet } from './street.js?v=b5a4a369';
+import { initStatus, initWhatsappLinks, initBar, initChapterWire, initDrawer, initAnchors } from './chrome.js?v=603ff13b';
+import { initTransitions } from './transition.js?v=89f4e104';
+import { initBooking } from './booking.js?v=96f4413b';
+import { initStreet } from './street.js?v=47c0cc98';
 
 const motion = motionAllowed();
 if (motion) initSmoothScroll();

@@ -1,10 +1,10 @@
 // The street drawn on the group page: each house on Rua Avanhandava is a tab,
 // and the panel under the street shows that house's address, hours and
 // contact, straight from houses.js.
-import { houseById } from './houses.js?v=c1b08b18';
-import { visitHtml } from './visit.js?v=c24987ed';
-import { initMap } from './map.js?v=0e87aa2d';
-import { renderStatus } from './chrome.js?v=b854f988';
+import { houseById } from './houses.js?v=1a305453';
+import { visitHtml } from './visit.js?v=1352f70a';
+import { initMap } from './map.js?v=e12bdd2a';
+import { renderStatus } from './chrome.js?v=603ff13b';
 
 export function initStreet() {
   const tabs = [...document.querySelectorAll('[data-avenue] [role="tab"]')];
@@ -43,5 +43,8 @@ export function initStreet() {
     });
   });
 
-  show(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+  // Until a house is picked, the panel shows the three addresses side by side.
+  const picked = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+  if (picked) show(picked);
+  else tabs.forEach((t, i) => { t.tabIndex = i === 0 ? 0 : -1; });
 }

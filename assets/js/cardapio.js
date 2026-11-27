@@ -1,8 +1,8 @@
 // Trattoria cardápio page: search across every dish and a category rail that follows
 // the reader.
 import { initSmoothScroll, motionAllowed } from './scroll.js?v=a751db77';
-import { initStatus, initWhatsappLinks, initBar, initDrawer, initAnchors } from './chrome.js?v=b854f988';
-import { initTransitions } from './transition.js?v=1215e000';
+import { initStatus, initWhatsappLinks, initBar, initDrawer, initAnchors } from './chrome.js?v=603ff13b';
+import { initTransitions } from './transition.js?v=89f4e104';
 
 if (motionAllowed()) {
   initSmoothScroll();

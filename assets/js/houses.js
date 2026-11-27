@@ -30,12 +30,12 @@ export const HOUSES = [
     address: { street: 'Rua Avanhandava, 37', district: 'Bela Vista', city: 'São Paulo', region: 'SP' },
     hours: {
       open: 11 * 60 + 30,
-      // Closing per weekday (0 = Sunday). Provisional, to be confirmed with the house.
+      // Closing per weekday (0 = Sunday).
       closeByWeekday: [23 * 60, 23 * 60, 23 * 60, 23 * 60, 24 * 60, 24 * 60, 24 * 60],
-      provisional: true,
     },
     contact: { ...TEMP_WHATSAPP, phone: '(11) 3231-0033', email: 'atendimento@famigliamancini.com.br', instagram: 'famigliamancini_oficial', facebook: 'WalterManciniOficial', tiktok: null },
     delivery: 'Delivery todos os dias, das 18h às 23h.',
+    music: 'Música ao vivo todos os dias, a partir das 19h.',
     menu: {
       page: 'pizzaria/cardapio.html',
       pdf: 'https://cdn.me-qr.com/pdf/12607404.pdf?time=1712578858',
@@ -82,9 +82,8 @@ export const HOUSES = [
     address: { street: 'Rua Avanhandava, 126', district: 'Bela Vista', city: 'São Paulo', region: 'SP' },
     hours: {
       open: 11 * 60 + 30,
-      // Closing per weekday (0 = Sunday). Provisional, to be confirmed with the house.
+      // Closing per weekday (0 = Sunday).
       closeByWeekday: [23 * 60, 23 * 60, 23 * 60, 23 * 60, 24 * 60, 24 * 60, 24 * 60],
-      provisional: true,
     },
     contact: { ...TEMP_WHATSAPP, phone: '(11) 3258-8510', email: 'atendimento@famigliamancini.com.br', instagram: 'famigliamancini_oficial', facebook: 'WalterManciniOficial', tiktok: null },
     menu: {

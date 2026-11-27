@@ -2,12 +2,12 @@
 // the visit block, the shared reservation and the chrome. The page's own
 // choreography is fetched only when motion is allowed.
 import { initSmoothScroll, motionAllowed } from './scroll.js?v=a751db77';
-import { initStatus, initWhatsappLinks, initBar, initChapterWire, initDrawer, initAnchors } from './chrome.js?v=b854f988';
-import { initTransitions } from './transition.js?v=1215e000';
-import { currentHouse } from './houses.js?v=c1b08b18';
-import { visitHtml } from './visit.js?v=c24987ed';
-import { initBooking } from './booking.js?v=f2fbf338';
-import { initMap } from './map.js?v=0e87aa2d';
+import { initStatus, initWhatsappLinks, initBar, initChapterWire, initDrawer, initAnchors } from './chrome.js?v=603ff13b';
+import { initTransitions } from './transition.js?v=89f4e104';
+import { currentHouse } from './houses.js?v=1a305453';
+import { visitHtml } from './visit.js?v=1352f70a';
+import { initBooking } from './booking.js?v=96f4413b';
+import { initMap } from './map.js?v=e12bdd2a';
 
 const motion = motionAllowed();
 if (motion) initSmoothScroll();

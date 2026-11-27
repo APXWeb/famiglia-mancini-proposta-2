@@ -13,7 +13,7 @@ Delegated (inferred from the brief, no interview round): static HTML/CSS/JS with
 ## Users
 
 - People in São Paulo deciding where to have a long, shared Italian meal, usually with family or friends, often for a weekend night. They come from Instagram/TikTok, Google, or a shared link on their phone.
-- Inferred: the owners of the Grupo Mancini evaluating this as the second website proposal from Apex Web.
+- Inferred: the owners of the Grupo Mancini evaluating this as the second website proposal from APX Web.
 
 ## Product Purpose
 

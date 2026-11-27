@@ -14,22 +14,22 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Famiglia Mancini · Três casas na Rua Avanhandava">
 <meta property="og:description" content="Trattoria, Il Ristorante e Pizzaria, na mesma rua da Bela Vista, em São Paulo.">
-<meta property="og:image" content="https://apxweb.github.io/famiglia-mancini-proposta-2/assets/img/og-fachada-noite.jpg">
-<meta property="og:image:secure_url" content="https://apxweb.github.io/famiglia-mancini-proposta-2/assets/img/og-fachada-noite.jpg">
+<meta property="og:image" content="https://apxweb.github.io/famiglia-mancini-proposta-2/assets/img/og-rua-avanhandava.jpg">
+<meta property="og:image:secure_url" content="https://apxweb.github.io/famiglia-mancini-proposta-2/assets/img/og-rua-avanhandava.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fachada da Famiglia Mancini Trattoria à noite, com o letreiro aceso.">
+<meta property="og:image:alt" content="Pintura colorida da Rua Avanhandava com as fachadas da pizzaria, do Calligraphia e da Trattoria Famiglia Mancini, e pessoas na calçada.">
 <meta property="og:url" content="https://apxweb.github.io/famiglia-mancini-proposta-2/">
-<meta name="twitter:image" content="https://apxweb.github.io/famiglia-mancini-proposta-2/assets/img/og-fachada-noite.jpg">
+<meta name="twitter:image" content="https://apxweb.github.io/famiglia-mancini-proposta-2/assets/img/og-rua-avanhandava.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/playfair-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/playfair-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css?v=136a3d27">
 <link rel="stylesheet" href="assets/css/base.css?v=1382f6d6">
-<link rel="stylesheet" href="assets/css/chrome.css?v=eb765e18">
-<link rel="stylesheet" href="assets/css/hub.css?v=e56a405f">
+<link rel="stylesheet" href="assets/css/chrome.css?v=aaac1164">
+<link rel="stylesheet" href="assets/css/hub.css?v=da2b6c07">
 <link rel="stylesheet" href="assets/css/booking.css?v=9257f1a8">
 <link rel="stylesheet" href="assets/css/visit.css?v=4ca79870">
 <script type="application/ld+json">
@@ -265,7 +265,7 @@
     <div class="wrap">
       <div class="where__head">
         <h2 class="display where__title" id="where-title">Rua Avanhandava, <em>Bela Vista.</em></h2>
-        <p class="prose">Escolha uma casa na rua para ver o endereço, os horários e o contato dela.</p>
+        <p class="prose">As três casas ficam a poucos passos uma da outra. Escolha uma na rua para ver os horários e o contato dela.</p>
       </div>
       <div class="avenue" data-avenue>
         <p class="avenue__name awning" aria-hidden="true">Rua Avanhandava</p>
@@ -273,20 +273,38 @@
           <button class="avenue__house" type="button" role="tab" id="tab-pizzaria" aria-controls="onde-painel" aria-selected="false" data-tab="pizzaria" data-theme="pizzaria" style="--n: 37" data-side="odd">
             <span class="avenue__no num">37</span><span class="avenue__label">Pizzaria</span>
           </button>
-          <button class="avenue__house" type="button" role="tab" id="tab-trattoria" aria-controls="onde-painel" aria-selected="true" data-tab="trattoria" data-theme="trattoria" style="--n: 81" data-side="odd">
+          <button class="avenue__house" type="button" role="tab" id="tab-trattoria" aria-controls="onde-painel" aria-selected="false" data-tab="trattoria" data-theme="trattoria" style="--n: 81" data-side="odd">
             <span class="avenue__no num">81</span><span class="avenue__label">Trattoria</span>
           </button>
           <button class="avenue__house" type="button" role="tab" id="tab-ristorante" aria-controls="onde-painel" aria-selected="false" data-tab="ristorante" data-theme="ristorante" style="--n: 126" data-side="even">
             <span class="avenue__no num">126</span><span class="avenue__label">Il Ristorante</span>
           </button>
         </div>
-        <p class="avenue__neighbour awning" style="--n: 40" data-side="even"><span class="num">40</span> Calligraphia</p>
+        <p class="avenue__neighbour awning" style="--n: 40" data-side="even" aria-hidden="true"><span class="num">40</span> Vizinha</p>
       </div>
-      <div class="where__panel" id="onde-painel" role="tabpanel" aria-labelledby="tab-trattoria" tabindex="0" data-where-panel>
+      <p class="where__neighbour awning">Vizinha, no nº 40: Calligraphia, galeria e loja de arte</p>
+      <div class="where__panel" id="onde-painel" role="tabpanel" aria-label="Endereço das três casas" tabindex="0" data-where-panel>
         <div class="grid visit__grid">
-          <div class="visit__col">
-            <h3 class="awning">Endereço</h3>
+          <div class="visit__col where__house" data-theme="pizzaria">
+            <h3 class="awning"><span class="num">Nº 37</span> · Pizzaria</h3>
+            <address>Rua Avanhandava, 37<br>Bela Vista, São Paulo, SP</address>
+            <ul class="visit__links" role="list">
+              <li><a class="wire-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Avanhandava%2C%2037%2C%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Como chegar<span class="visually-hidden"> até a Pizzaria, Rua Avanhandava, 37, no Google Maps (abre em nova aba)</span></a></li>
+            </ul>
+          </div>
+          <div class="visit__col where__house" data-theme="trattoria">
+            <h3 class="awning"><span class="num">Nº 81</span> · Trattoria</h3>
             <address>Rua Avanhandava, 81<br>Bela Vista, São Paulo, SP</address>
+            <ul class="visit__links" role="list">
+              <li><a class="wire-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Avanhandava%2C%2081%2C%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Como chegar<span class="visually-hidden"> até a Trattoria, Rua Avanhandava, 81, no Google Maps (abre em nova aba)</span></a></li>
+            </ul>
+          </div>
+          <div class="visit__col where__house" data-theme="ristorante">
+            <h3 class="awning"><span class="num">Nº 126</span> · Il Ristorante</h3>
+            <address>Rua Avanhandava, 126<br>Bela Vista, São Paulo, SP</address>
+            <ul class="visit__links" role="list">
+              <li><a class="wire-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Avanhandava%2C%20126%2C%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Como chegar<span class="visually-hidden"> até o Il Ristorante, Rua Avanhandava, 126, no Google Maps (abre em nova aba)</span></a></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -305,7 +323,6 @@
           <li><a href="pizzaria/" data-go="pizzaria">Pizzaria, nº 37</a></li>
           <li><a href="trattoria/" data-go="trattoria">Trattoria, nº 81</a></li>
           <li><a href="il-ristorante/" data-go="ristorante">Il Ristorante, nº 126</a></li>
-          <li>Calligraphia, nº 40 · Galeria &amp; Loja de Arte · <a href="tel:+551131516477">(11) 3151-6477</a></li>
         </ul>
       </div>
       <div>
@@ -317,22 +334,22 @@
         </ul>
       </div>
       <div>
-        <h2 class="awning">Trattoria, contato</h2>
+        <h2 class="awning">Contato</h2>
         <ul role="list">
-          <li><a href="https://wa.me/5511944815707" data-wa-link data-house="trattoria" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a></li>
-          <li><a href="mailto:reservas@famigliamancini.com.br">E-mail</a></li>
+          <li><a href="https://wa.me/5511944815707" data-wa-link target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          <li><a href="mailto:atendimento@famigliamancini.com.br">E-mail</a></li>
           <li><a href="https://www.instagram.com/famigliamancini_oficial" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (abre em nova aba)</span></a></li>
           <li><a href="https://www.tiktok.com/@famigliamancini" target="_blank" rel="noopener">TikTok<span class="visually-hidden"> (abre em nova aba)</span></a></li>
         </ul>
       </div>
       <div>
         <h2 class="awning">Endereço</h2>
-        <p>Rua Avanhandava<br>Bela Vista, São Paulo, SP</p>
+        <p>Rua Avanhandava<br><span class="num">nº 37 · nº 81 · nº 126</span><br>Bela Vista, São Paulo, SP</p>
       </div>
     </div>
     <div class="foot__legal">
-      <p>© Famiglia Mancini · Rua Avanhandava, Bela Vista, São Paulo</p>
-      <p>Design e desenvolvimento: Apex Web</p>
+      <p>© Famiglia Mancini · Rua Avanhandava, Bela Vista, São Paulo · nº 37 · nº 81 · nº 126</p>
+      <p>Design e desenvolvimento: APX Web</p>
     </div>
   </div>
 </footer>
@@ -341,6 +358,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js?v=73a8d7ab" defer></script>
 <script src="assets/vendor/SplitText.min.js?v=d47024ca" defer></script>
 <script src="assets/vendor/lenis.min.js?v=23ff8e76" defer></script>
-<script type="module" src="assets/js/hub.js?v=69995283"></script>
+<script type="module" src="assets/js/hub.js?v=d792fb46"></script>
 </body>
 </html>

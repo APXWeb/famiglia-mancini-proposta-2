@@ -103,7 +103,7 @@ test.describe('houses stay apart', () => {
     for (const [path, no, phone] of [['/il-ristorante/', '126', '(11) 3258-8510'], ['/pizzaria/', '37', '(11) 3231-0033']]) {
       await page.goto(path);
       const visit = page.locator('#visita');
-      // Its own e-mail, phone and (provisional) hours; never the Trattoria's.
+      // Its own e-mail, phone and hours; never the Trattoria's.
       const mails = await page.evaluate(() => [...document.querySelectorAll('a[href^="mailto:"]')].map((a) => a.getAttribute('href')));
       expect(mails).toEqual(['mailto:atendimento@famigliamancini.com.br']);
       await expect(visit).toContainText(phone);
@@ -111,7 +111,10 @@ test.describe('houses stay apart', () => {
       await expect(visit.locator('[data-hours]')).toContainText('Domingo a quarta');
       await expect(visit.locator('[data-hours]')).toContainText('11h30 às 23h');
       await expect(visit.locator('[data-hours]')).not.toContainText('02h30');
-      await expect(visit).toContainText('Horários provisórios, a confirmar com a casa.');
+      await expect(page.locator('body')).not.toContainText('provisório');
+      // Same visit block as the Trattoria: route link and the map on demand.
+      await expect(visit.getByRole('link', { name: /Como chegar/ })).toHaveAttribute('href', new RegExp(`destination=Rua%20Avanhandava%2C%20${no}%2C`));
+      await expect(visit.locator('[data-map] [data-map-load]')).toBeVisible();
       await expect(page.locator('[data-status]:visible')).toHaveCount(1);
       await expect(page.locator('[data-status-text]').first()).toHaveText(/^(Aberto agora · até|Fechado agora · abre)/);
       await expect(page.locator('#visita address')).toContainText(`Rua Avanhandava, ${no}`);
@@ -127,6 +130,12 @@ test.describe('houses stay apart', () => {
     await page.goto('/');
     await page.locator('#onde').scrollIntoViewIfNeeded();
     const panel = page.locator('[data-where-panel]');
+    // First the three houses with the same weight: number, address and route.
+    for (const no of ['37', '81', '126']) await expect(panel).toContainText(`Rua Avanhandava, ${no}`);
+    await expect(panel.getByRole('link', { name: /Como chegar/ })).toHaveCount(3);
+    await expect(page.locator('[data-avenue] [aria-selected="true"]')).toHaveCount(0);
+
+    await page.getByRole('tab', { name: /Trattoria/ }).click();
     await expect(panel).toContainText('Rua Avanhandava, 81');
     await expect(panel.locator('[data-hours] tr')).toHaveCount(4);
 
@@ -178,7 +187,7 @@ test.describe('houses stay apart', () => {
     expect(results.sundaySlots).toBe(25);
     expect(results.lastFridaySlot).toBe(26 * 60);
     expect(results.table).toEqual(['Domingo: 11h30 às 00h', 'Segunda a quarta: 11h30 às 01h', 'Quinta: 11h30 às 01h30', 'Sexta e sábado: 11h30 às 02h30']);
-    // The other houses keep their own (provisional) hours.
+    // The other houses keep their own hours.
     expect(results.ristorante).toEqual({
       wednesdayLate: 'Fechado agora · abre amanhã às 11h30',
       thursdayLate: 'Aberto agora · até 00h',
@@ -425,7 +434,7 @@ test.describe('cardápio da Trattoria', () => {
     await expect(row('001')).toContainText('R$ 27,00');
     await expect(row('054')).toContainText('R$ 236,00');
     await expect(row('136')).toContainText('R$ 486,00');
-    await expect(row('318')).toContainText('R$ 38 / R$ 48');
+    await expect(row('318')).toContainText('R$ 38,00 / R$ 48,00');
   });
 
   test('home menu links resolve to categories', async ({ page }) => {
@@ -442,7 +451,7 @@ test.describe('cardápios do Il Ristorante e da Pizzaria', () => {
   // [page, dishes, all items with drinks and wines, sections, price checks]
   for (const [path, dishes, items, cats, checks] of [
     ['/il-ristorante/cardapio.html', 134, 529, 18, [['086', 'R$ 165,00'], ['093', 'R$ 210,00'], ['999', 'R$ 27,00'], ['058', 'R$ 169,00']]],
-    ['/pizzaria/cardapio.html', 167, 528, 17, [['138', 'R$ 127 / R$ 105'], ['2312', 'R$ 138 / R$ 120'], ['2292', 'R$ 169,00'], ['1543', 'R$ 155,00']]],
+    ['/pizzaria/cardapio.html', 167, 527, 17, [['138', 'R$ 127,00 / R$ 105,00'], ['2312', 'R$ 138,00 / R$ 120,00'], ['2292', 'R$ 169,00'], ['1543', 'R$ 155,00']]],
   ]) {
     test(`${path} lists the official menu and searches it`, async ({ page }) => {
       const errors = collectErrors(page);

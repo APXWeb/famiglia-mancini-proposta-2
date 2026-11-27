@@ -439,7 +439,7 @@ html.motion-ready .salao__panels {
 .street__painting figcaption { margin-top: var(--space-xs); color: var(--fg-muted); }
 .street__numbers {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-l) var(--gutter);
   margin-top: var(--space-2xl);
 }
@@ -451,5 +451,7 @@ html.motion-ready .salao__panels {
 .street__numbers .is-here .street__no { color: var(--gold); }
 @media (max-width: 900px) {
   .street__head { grid-template-columns: 1fr; }
-  .street__numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .street__numbers { grid-template-columns: 1fr; }
 }

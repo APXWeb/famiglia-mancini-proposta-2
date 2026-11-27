@@ -1,6 +1,6 @@
 // Shared page chrome: live hours status, WhatsApp links, top bar,
 // chapter wire, mobile drawer and in-page anchors.
-import { houseById, currentHouse, openStatus, serviceDay, whatsappUrl } from './houses.js?v=c1b08b18';
+import { houseById, currentHouse, openStatus, serviceDay, whatsappUrl } from './houses.js?v=1a305453';
 import { scrollToTarget, smooth } from './scroll.js?v=a751db77';
 
 const BULB_COLOURS = ['--bulb-amber', '--bulb-rose', '--bulb-cobalt', '--bulb-emerald', '--bulb-tangerine', '--bulb-white'];
