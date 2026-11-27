@@ -12,10 +12,12 @@ const out = (f) => join(root, 'assets/img', f);
 // [source file, output basename, widths, quality, crop?]
 // A crop is a region of the source in pixels, cut before resizing.
 const jobs = [
-  ['hero-facade.jpg', 'fachada', [720, 1200, 1800], 74],
+  // The Trattoria facade and salão: enlarged 2x with Real-ESRGAN (x4plus, then
+  // reduced to 2x), since they fill the screen and open zoomed in.
+  ['hero-facade@2x.jpg', 'fachada', [720, 1200, 1800, 2600, 3600], 84],
   // The Trattoria at night (official photo, 907 px square): the group page's entrance.
   ['fachada-noite.jpg', 'fachada-noite', [640, 907], 82],
-  ['ambiente-salao.jpg', 'salao', [720, 1200, 1600], 74],
+  ['ambiente-salao@2x.jpg', 'salao', [720, 1200, 1600, 2400, 3200], 84],
   ['ambiente-antepastos.jpg', 'antepastos', [640, 1200], 76],
   ['penne-frutos-do-mar.jpg', 'penne-frutos-do-mar', [560, 960], 76],
   ['canelone-fiorentina.jpg', 'canelone-fiorentina', [560, 960], 76],

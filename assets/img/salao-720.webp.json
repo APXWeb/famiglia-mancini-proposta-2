@@ -1,4 +1,4 @@
 {
-  "prompt": "SOURCED, not generated. Origin: client-supplied asset from the first Famiglia Mancini proposal (portfolio-projects/famiglia-mancini/assets/img/ambiente-salao.jpg); copied to assets/source and resized/re-encoded to WebP by scripts/optimize-images.mjs (sharp).",
-  "createdAt": "2026-10-01T17:57:43.364Z"
+  "prompt": "SOURCED, not generated. Origin: client-supplied photo from the first Famiglia Mancini proposal (assets/source/ambiente-salao.jpg). Enlarged 4x with Real-ESRGAN (realesrgan-x4plus, ncnn-vulkan 0.2.5.0), reduced to 2x with lanczos3 (assets/source/ambiente-salao@2x.jpg), then resized/re-encoded to WebP by scripts/optimize-images.mjs (sharp). No content added or removed.",
+  "createdAt": "2026-11-27T20:51:31.551537Z"
 }
