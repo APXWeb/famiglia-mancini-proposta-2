@@ -1,4 +1,4 @@
 {
-  "prompt": "SOURCED, not generated. Origin: client-supplied asset from the first Famiglia Mancini proposal (portfolio-projects/famiglia-mancini/assets/img/hero-postal.jpg); copied to assets/source and resized/re-encoded to WebP by scripts/optimize-images.mjs (sharp).",
-  "createdAt": "2026-10-01T17:57:43.263Z"
+  "prompt": "SOURCED, not generated. Client-supplied painting of Rua Avanhandava (assets/source/hero-postal.jpg). Enlarged 2x as 55% Real-ESRGAN (x4plus, reduced to 2x) blended over 45% lanczos3, to keep the brush texture (hero-postal@2x.jpg); re-encoded to WebP (sharp). No content added or removed.",
+  "createdAt": "2026-11-27T21:03:43.025118+00:00"
 }

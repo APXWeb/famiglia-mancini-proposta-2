@@ -16,13 +16,15 @@ const jobs = [
   // reduced to 2x), since they fill the screen and open zoomed in.
   ['hero-facade@2x.jpg', 'fachada', [720, 1200, 1800, 2600, 3600], 84],
   // The Trattoria at night (official photo, 907 px square): the group page's entrance.
-  ['fachada-noite.jpg', 'fachada-noite', [640, 907], 82],
+  // Enlarged 2x with Real-ESRGAN (x4plus, reduced to 2x).
+  ['fachada-noite@2x.jpg', 'fachada-noite', [640, 1000, 1400, 1814], 84],
   ['ambiente-salao@2x.jpg', 'salao', [720, 1200, 1600, 2400, 3200], 84],
   ['ambiente-antepastos.jpg', 'antepastos', [640, 1200], 76],
   ['penne-frutos-do-mar.jpg', 'penne-frutos-do-mar', [560, 960], 76],
   ['canelone-fiorentina.jpg', 'canelone-fiorentina', [560, 960], 76],
   ['fetuccini-polpetone.jpg', 'fetuccini-polpetone', [560, 960], 76],
-  ['hero-postal.jpg', 'rua-avanhandava', [1000, 1600], 78],
+  // The painting enlarged 2x (55% Real-ESRGAN over 45% lanczos, to keep the brush texture).
+  ['hero-postal@2x.jpg', 'rua-avanhandava', [1000, 1600, 2400, 3200], 84],
   // The painting's "Pizza · Pasta · Musica" facade, used on the pizzaria pages.
   // From the painting enlarged 2x (55% Real-ESRGAN over 45% lanczos, to keep the brush texture).
   ['hero-postal@2x.jpg', 'pintura-pizza', [420, 840], 84, { left: 770, top: 0, width: 840, height: 1800 }],
