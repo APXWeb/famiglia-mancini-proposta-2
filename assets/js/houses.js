@@ -28,9 +28,14 @@ export const HOUSES = [
     sinceLong: 'Fundada em 2004',
     path: 'pizzaria/',
     address: { street: 'Rua Avanhandava, 37', district: 'Bela Vista', city: 'São Paulo', region: 'SP' },
-    // Not published by the house: the reservation asks for the desired time.
-    hours: null,
-    contact: { ...TEMP_WHATSAPP, email: null, instagram: null, tiktok: null },
+    hours: {
+      open: 11 * 60 + 30,
+      // Closing per weekday (0 = Sunday). Provisional, to be confirmed with the house.
+      closeByWeekday: [23 * 60, 23 * 60, 23 * 60, 23 * 60, 24 * 60, 24 * 60, 24 * 60],
+      provisional: true,
+    },
+    contact: { ...TEMP_WHATSAPP, phone: '(11) 3231-0033', email: 'atendimento@famigliamancini.com.br', instagram: 'famigliamancini_oficial', facebook: 'WalterManciniOficial', tiktok: null },
+    delivery: 'Delivery todos os dias, das 18h às 23h.',
     menu: {
       page: 'pizzaria/cardapio.html',
       pdf: 'https://cdn.me-qr.com/pdf/12607404.pdf?time=1712578858',
@@ -75,9 +80,13 @@ export const HOUSES = [
     sinceLong: 'Inaugurado em 2001',
     path: 'il-ristorante/',
     address: { street: 'Rua Avanhandava, 126', district: 'Bela Vista', city: 'São Paulo', region: 'SP' },
-    // Not published by the house: the reservation asks for the desired time.
-    hours: null,
-    contact: { ...TEMP_WHATSAPP, email: null, instagram: null, tiktok: null },
+    hours: {
+      open: 11 * 60 + 30,
+      // Closing per weekday (0 = Sunday). Provisional, to be confirmed with the house.
+      closeByWeekday: [23 * 60, 23 * 60, 23 * 60, 23 * 60, 24 * 60, 24 * 60, 24 * 60],
+      provisional: true,
+    },
+    contact: { ...TEMP_WHATSAPP, phone: '(11) 3258-8510', email: 'atendimento@famigliamancini.com.br', instagram: 'famigliamancini_oficial', facebook: 'WalterManciniOficial', tiktok: null },
     menu: {
       page: 'il-ristorante/cardapio.html',
       pdf: 'https://cdn.me-qr.com/pdf/12607216.pdf?time=1712578944',
@@ -87,7 +96,15 @@ export const HOUSES = [
 ];
 
 /** Also of the Grupo Mancini on the same street, but not a restaurant. */
-export const NEIGHBOURS = [{ name: 'Calligraphia', number: '40' }];
+export const NEIGHBOURS = [{
+  name: 'Calligraphia',
+  descriptor: 'Galeria & Loja de Arte',
+  number: '40',
+  phone: '(11) 3151-6477',
+  instagram: 'calligraphia_',
+  // Provisional: hours and e-mail (calligraphia@calligraphia.com.br) to confirm.
+  hours: 'Domingo a quinta, 13h às 22h · sexta e sábado, 13h à 00h',
+}];
 
 /** "a Pizzaria", "do Il Ristorante": Portuguese needs the article. */
 export const withArticle = (house, prep = '') => `${{ '': '', de: 'd', em: 'n' }[prep]}${house.article} ${house.short}`.trim();

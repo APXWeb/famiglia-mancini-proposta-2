@@ -223,3 +223,5 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
 /* Notes from the house's menu (couvert, delivery, children) */
 .menu-hero__notes { display: grid; gap: var(--space-2xs); margin-block: var(--space-2xs) var(--space-s); color: var(--fg-muted); font-size: var(--step--1); }
 .menu-hero__notes .awning { color: var(--fg); margin-right: 0.4em; }
+
+.carta__group { margin: var(--space-xl) 0 var(--space-xs); color: var(--gold, var(--fg-muted)); }

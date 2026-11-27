@@ -104,3 +104,5 @@ html { interpolate-size: allow-keywords; }
 }
 .slot__label { color: var(--slot-accent, var(--gold)); font-size: 0.6875rem; }
 .slot__text { font-size: var(--step--1); }
+
+.visit__note { font-size: var(--step--1); opacity: .75; }

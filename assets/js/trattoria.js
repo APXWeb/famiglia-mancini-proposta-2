@@ -1,11 +1,11 @@
 // Trattoria page entry.
-import { initSmoothScroll, motionAllowed } from './scroll.js?v=8064ba07';
-import { initStatus, initWhatsappLinks, initBar, initChapterWire, initDrawer, initAnchors } from './chrome.js?v=93ce0b70';
-import { initTransitions } from './transition.js?v=358d9512';
-import { createFestoon } from './festoon.js?v=ba2115cf';
-import { initBooking } from './booking.js?v=e498dc82';
-import { initScenes } from './trattoria-scenes.js?v=c81bdb1c';
-import { initMap } from './map.js?v=deee434b';
+import { initSmoothScroll, motionAllowed } from './scroll.js?v=a751db77';
+import { initStatus, initWhatsappLinks, initBar, initChapterWire, initDrawer, initAnchors } from './chrome.js?v=b854f988';
+import { initTransitions } from './transition.js?v=1215e000';
+import { createFestoon } from './festoon.js?v=7cdb345b';
+import { initBooking } from './booking.js?v=f2fbf338';
+import { initScenes } from './trattoria-scenes.js?v=5a6c0a0b';
+import { initMap } from './map.js?v=0e87aa2d';
 
 const motion = motionAllowed();
 if (motion) initSmoothScroll();

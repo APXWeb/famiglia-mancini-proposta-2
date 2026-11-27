@@ -1,7 +1,7 @@
 // Scroll choreography for the Trattoria page. Runs only when motion is allowed;
 // every element is visible and usable without it.
 
-import { revealHeadings } from './reveal.js?v=123b7628';
+import { revealHeadings } from './reveal.js?v=3d12d618';
 
 export function initScenes({ festoon }) {
   const { gsap, ScrollTrigger, SplitText } = window;

@@ -1,7 +1,7 @@
 // Address, hours, contact and map for one house, drawn from houses.js.
 // Whatever the house has not published yet is shown as an open slot, never
 // filled in.
-import { fullAddress, routeUrl, hoursTable, whatsappUrl, withArticle, siteUrl } from './houses.js?v=9bed76d7';
+import { fullAddress, routeUrl, hoursTable, whatsappUrl, withArticle, siteUrl } from './houses.js?v=c1b08b18';
 
 const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
 const NEW_TAB = '<span class="visually-hidden"> (abre em nova aba)</span>';
@@ -18,6 +18,8 @@ function hoursBlock(house) {
       <caption class="visually-hidden">Horário de funcionamento ${withArticle(house, 'de')}</caption>
       <tbody>${rows}</tbody>
     </table>
+    ${house.hours.provisional ? '<p class="visit__note">Horários provisórios, a confirmar com a casa.</p>' : ''}
+    ${house.delivery ? `<p class="visit__note">${house.delivery}</p>` : ''}
     <p class="status awning" data-status data-house="${house.id}"><span class="status__bulb"></span><span data-status-text>Horários</span></p>`;
 }
 
@@ -25,8 +27,10 @@ function contactBlock(house) {
   const c = house.contact;
   const items = [];
   if (c.whatsapp) items.push(`<li><a href="${whatsappUrl(house)}" target="_blank" rel="noopener">${icon('i-chat')}WhatsApp ${c.whatsappLabel}${NEW_TAB}</a></li>`);
+  if (c.phone) items.push(`<li><a href="tel:+55${c.phone.replace(/\D/g, '')}">Telefone ${c.phone}</a></li>`);
   if (c.email) items.push(`<li><a href="mailto:${c.email}">${c.email}</a></li>`);
   if (c.instagram) items.push(`<li><a href="https://www.instagram.com/${c.instagram}" target="_blank" rel="noopener">Instagram @${c.instagram}${NEW_TAB}</a></li>`);
+  if (c.facebook) items.push(`<li><a href="https://www.facebook.com/${c.facebook}/" target="_blank" rel="noopener">Facebook${NEW_TAB}</a></li>`);
   if (c.tiktok) items.push(`<li><a href="https://www.tiktok.com/@${c.tiktok}" target="_blank" rel="noopener">TikTok @${c.tiktok}${NEW_TAB}</a></li>`);
   if (!items.length) return slot(`Telefone, WhatsApp e redes sociais ${withArticle(house, 'de')}.`);
   return `<ul class="visit__contact" role="list">${items.join('')}</ul>`;
