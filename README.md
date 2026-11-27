@@ -49,7 +49,6 @@ Para acrescentar uma casa: uma entrada em `houses.js`, um tema em `tokens.css`, 
 - `booking.js` · reserva central, igual em todas as páginas: primeiro a casa, depois dia, horário, pessoas e dados, com um resumo que se preenche ao lado. Não existe backend: para a casa com canal publicado, monta a mensagem para o WhatsApp dela; para as outras, diz isso e não envia nada. Pedidos ficam salvos só no navegador do cliente.
 - `transition.js` · a troca de casa: uma cortina na cor da casa de destino, com o número e o nome dela, que continua na página seguinte e sobe. Sem movimento (preferência do sistema), os links navegam direto.
 - `visit.js`, `street.js`, `map.js` · endereço, horários, contato e mapa de cada casa (o mapa só carrega quando pedido).
-- `festoon.js` · renderizador WebGL próprio das lâmpadas da rua, com fallback em Canvas 2D e quadro estático para movimento reduzido.
 - `hub-scenes.js`, `trattoria-scenes.js`, `house-scenes.js` · coreografia de scroll (GSAP + ScrollTrigger), carregada só quando há movimento; o site é completo sem ela.
 
 ## O que não foi inventado

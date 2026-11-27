@@ -17,14 +17,56 @@ section[data-chapter] { position: relative; }
   overflow: hidden;
   isolation: isolate;
 }
-.hero__lights {
+/* The street number, as on the other houses: here in the house serif and the
+   Mancini red of the sign, with the sign's three strokes of light beside it. */
+.hero__no {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  /* Aligned with the content column, however wide the screen. */
+  right: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  top: 50%;
   z-index: -1;
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(16rem, 34vw, 31rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--red);
+  pointer-events: none;
+  user-select: none;
 }
-/* A warm floor of light under the bulbs, so the black reads as night air. */
+.hero__digits { display: block; }
+.hero__rays {
+  display: grid;
+  justify-items: end;
+  gap: 0.03em;
+  margin-right: 0.07em;
+  translate: 0 0.02em;
+}
+.hero__rays i {
+  display: block;
+  height: 0.014em;
+  min-height: 3px;
+  border-radius: 99px;
+  background: var(--ink-4);
+  box-shadow: 0 0 0.025em color-mix(in srgb, var(--ink-4) 35%, transparent);
+  transform-origin: right center;
+}
+.hero__rays i:nth-child(1) { width: 0.2em; }
+.hero__rays i:nth-child(2) { width: 0.28em; }
+.hero__rays i:nth-child(3) { width: 0.16em; }
+/* Tablets and phones: the number rises to the top corner, behind nothing. */
+@media (max-width: 1023px) {
+  .hero__no { top: calc(var(--head-h) + 1rem); translate: 0 0; font-size: 62vw; }
+}
+@media (max-width: 560px) {
+  .hero__no { font-size: 56vw; top: calc(var(--head-h) + 0.5rem); }
+  .hero__rays { display: none; }
+}
+/* A warm floor of light, so the black reads as night air. */
 .hero::after {
   content: "";
   position: absolute;
@@ -40,6 +82,7 @@ section[data-chapter] { position: relative; }
 .hero__line-inner { display: block; }
 
 html.has-motion:not(.motion-ready) .hero__title,
+html.has-motion:not(.motion-ready) .hero__no,
 html.has-motion:not(.motion-ready) [data-hero-fade] {
   opacity: 0;
   animation: reveal-fallback 0.6s var(--ease-out) 3.5s forwards;

@@ -3,16 +3,16 @@
 
 import { revealHeadings } from './reveal.js?v=3d12d618';
 
-export function initScenes({ festoon }) {
+export function initScenes() {
   const { gsap, ScrollTrigger, SplitText } = window;
   gsap.registerPlugin(ScrollTrigger);
   const root = document.documentElement;
   const mm = gsap.matchMedia();
 
-  entrance(gsap, festoon);
+  entrance(gsap);
   root.classList.add('motion-ready');
 
-  heroExit(gsap, festoon);
+  heroExit(gsap);
   if (SplitText) {
     gsap.registerPlugin(SplitText);
     revealHeadings(gsap, SplitText, 'main h2.display:not(.door__title), .faq__title, .foot__sign');
@@ -37,9 +37,9 @@ export function initScenes({ festoon }) {
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
 
-/* The entrance: the headline slides out from behind the awning while the
-   bulbs switch on, string by string. */
-function entrance(gsap, festoon) {
+/* The entrance: the street number rises out of the dark, the sign's strokes
+   of light switch on beside it, and the headline slides out line by line. */
+function entrance(gsap) {
   const lines = document.querySelectorAll('[data-hero-line]');
   lines.forEach((line) => {
     const inner = document.createElement('span');
@@ -49,35 +49,27 @@ function entrance(gsap, festoon) {
   });
   const inners = document.querySelectorAll('.hero__line-inner');
   const fades = document.querySelectorAll('[data-hero-fade]');
+  const digits = document.querySelector('[data-hero-no] .hero__digits');
+  const rays = document.querySelectorAll('[data-hero-rays] i');
   gsap.set(inners, { yPercent: 108 });
   gsap.set(fades, { autoAlpha: 0, y: 24 });
+  gsap.set('[data-hero-no]', { autoAlpha: 1 });
+  if (digits) gsap.set(digits, { autoAlpha: 0, yPercent: 14 });
+  gsap.set(rays, { scaleX: 0, autoAlpha: 0 });
 
   gsap.timeline({ delay: 0.15 })
-    .add(() => festoon?.lightUp(), 0)
+    .to(digits, { autoAlpha: 1, yPercent: 0, duration: 1.8, ease: 'expo.out' }, 0)
+    .to(rays, { scaleX: 1, autoAlpha: 1, duration: 0.9, stagger: 0.12, ease: 'expo.out' }, 0.7)
     .to(inners, { yPercent: 0, duration: 1.4, stagger: 0.14, ease: 'expo.out' }, 0.35)
     .to(fades, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.09, ease: 'expo.out' }, 0.9);
 }
 
-function heroExit(gsap, festoon) {
+function heroExit(gsap) {
   const hero = document.querySelector('.hero');
   if (!hero) return;
-  gsap.to('.hero__content', {
-    yPercent: -18,
-    autoAlpha: 0.15,
-    ease: 'none',
-    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-  });
-  if (festoon) {
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: hero,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-        onUpdate: (self) => festoon.setProgress(self.progress),
-      },
-    });
-  }
+  const scrub = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+  gsap.to('.hero__content', { yPercent: -18, autoAlpha: 0.15, ease: 'none', scrollTrigger: scrub });
+  gsap.to('[data-hero-no]', { yPercent: 12, ease: 'none', scrollTrigger: { ...scrub } });
 }
 
 /* Signature: the medallion becomes the door. The sign turns away and leaves

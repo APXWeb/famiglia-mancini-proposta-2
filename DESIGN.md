@@ -147,7 +147,8 @@ components:
 
 The Trattoria system below is now one voice inside a group. Shared: the five-step ink ramp, cream, gold for numbers and focus, Playfair Display and Inter, the dark group strip above every bar, the reservation chapter, hairlines and open slots. Each house changes four things through `[data-theme]` in `tokens.css`: its region colour, the face of its numbers and name (`--house-face`, `--house-weight`, `--house-style`, `--house-tracking`), its swatch in the strip and its page ground.
 
-- **Group** (`/`): warm black, gold, the street's festoon lights, the painting of Rua Avanhandava as the shared story.
+- **Trattoria** entrance: the street number 81 in Mancini red, with the three strokes of light of the facade sign, as each house opens on its own number (126 outlined, 37 in red).
+- **Group** (`/`): warm black, gold, the night photo of the Trattoria's facade at the entrance, the painting of Rua Avanhandava as the shared story.
 - **Trattoria** (nº 81): Mancini red region, Playfair 700, everything described below.
 - **Il Ristorante** (nº 126): bottle green region (#1d3a2e) on a green-night ground (#0f1813), Playfair 400 and italic, centred compositions, gold drawn as a 1px outline. No photograph exists, so the number is the image.
 - **Pizzaria** (nº 37): cream ground and cream region, statements in Inter 800 lowercase with Playfair italic accents in red, the red street number as a poster, the painted facade as its picture. The strip and footer stay dark: the family around the house.
@@ -187,7 +188,7 @@ A warm night palette: one black-to-cream ramp, one house red that floods, one go
 - **Alert Coral** (alert): errors and cancellations on black: the strike-through and the rotated "Cancelada" stamp on a ticket.
 
 ### Tertiary
-- **The Bulbs** (bulb-amber, bulb-rose, bulb-cobalt, bulb-emerald, bulb-tangerine, bulb-white): light sources only. They appear as the WebGL festoon halos, the chapter-wire progress bulbs, and the open-now status bulb (emerald).
+- **The Bulbs** (bulb-amber, bulb-rose, bulb-cobalt, bulb-emerald, bulb-tangerine, bulb-white): light sources only. They appear as the chapter-wire progress bulbs, and the open-now status bulb (emerald).
 
 ### Neutral
 - **Warm Black** (ink-0): the ground of every chapter, button text under the rising fill, the ink button on red, ticket body.
@@ -297,7 +298,7 @@ A reservation request as a Warm Black ticket on the red chapter: 2px corners, Li
 Tracked caps with a small bulb: unlit Hairline Wire when closed, Emerald with glow when open, computed from the real hours.
 
 ### Motion
-Exponential settle (`cubic-bezier(0.16, 1, 0.3, 1)`, GSAP expo.out) with durations of 160, 320, 700 and 1200ms. Headlines rise line by line out of masks. Each chapter has a scroll-scrubbed scene (red door, salão tilt, antepasti wipe, pinned dish stage, street drift, reservation flood). Under reduced motion the static layouts are the design (stacked facade, spread salão, still festoon frame), and global transitions drop to near zero.
+Exponential settle (`cubic-bezier(0.16, 1, 0.3, 1)`, GSAP expo.out) with durations of 160, 320, 700 and 1200ms. Headlines rise line by line out of masks. Each chapter has a scroll-scrubbed scene (red door, salão tilt, antepasti wipe, pinned dish stage, street drift, reservation flood). Under reduced motion the static layouts are the design (stacked facade, spread salão), and global transitions drop to near zero.
 
 ## Do's and Don'ts
 
