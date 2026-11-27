@@ -20,7 +20,7 @@ initStatus();
 
 // The choreography is only fetched when it will run.
 if (motion) {
-  import('./hub-scenes.js?v=b35fc56e')
+  import('./hub-scenes.js?v=9393d0b1')
     .then(({ initScenes }) => initScenes())
     .catch((err) => {
       console.warn('Scenes unavailable:', err);

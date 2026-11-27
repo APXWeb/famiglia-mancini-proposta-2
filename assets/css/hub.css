@@ -4,6 +4,10 @@
    Default styles are the complete static page; hub-scenes.js layers the
    choreography on top (html.motion-ready). */
 
+/* The family page has only the group strip on top: no second bar, no menu.
+   The logo and the name are already in the strip. */
+html[data-house="grupo"] { --bar-h: 0px; }
+
 section[data-chapter] { position: relative; }
 
 .bar__wordmark { font-size: 1.15rem; line-height: 1; padding-top: 0.1em; }
@@ -174,7 +178,6 @@ section[data-chapter] { position: relative; }
 }
 
 html.has-motion:not(.motion-ready) .entry__title,
-html.has-motion:not(.motion-ready) .entry__media img,
 html.has-motion:not(.motion-ready) [data-entry-fade] {
   opacity: 0;
   animation: reveal-fallback 0.6s var(--ease-out) 3.5s forwards;

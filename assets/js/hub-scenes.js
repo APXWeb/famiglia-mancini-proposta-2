@@ -27,7 +27,7 @@ export function initScenes() {
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
 
-/* The facade comes out of the dark while the family name rises beside it. */
+/* The family name rises beside the facade (the photo itself stays still). */
 function entrance(gsap) {
   document.querySelectorAll('[data-entry-line]').forEach((line) => {
     const inner = document.createElement('span');
@@ -37,13 +37,10 @@ function entrance(gsap) {
   });
   const inners = document.querySelectorAll('.entry__line-inner');
   const fades = document.querySelectorAll('[data-entry-fade]');
-  const photo = document.querySelector('[data-entry-media] img');
   gsap.set(inners, { yPercent: 110 });
   gsap.set(fades, { autoAlpha: 0, y: 24 });
-  if (photo) gsap.set(photo, { autoAlpha: 0, scale: 1.06 });
 
   const tl = gsap.timeline({ delay: 0.15 });
-  if (photo) tl.to(photo, { autoAlpha: 1, scale: 1, duration: 2.2, ease: 'expo.out' }, 0);
   tl.to(inners, { yPercent: 0, duration: 1.6, stagger: 0.16, ease: 'expo.out' }, 0.35)
     .to(fades, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.09, ease: 'expo.out' }, 0.9);
 }
