@@ -19,16 +19,17 @@ const jobs = [
   // Enlarged 2x with Real-ESRGAN (x4plus, reduced to 2x).
   ['fachada-noite@2x.jpg', 'fachada-noite', [640, 1000, 1400, 1814], 84],
   ['ambiente-salao@2x.jpg', 'salao', [720, 1200, 1600, 2400, 3200], 84],
-  ['ambiente-antepastos.jpg', 'antepastos', [640, 1200], 76],
-  ['penne-frutos-do-mar.jpg', 'penne-frutos-do-mar', [560, 960], 76],
-  ['canelone-fiorentina.jpg', 'canelone-fiorentina', [560, 960], 76],
-  ['fetuccini-polpetone.jpg', 'fetuccini-polpetone', [560, 960], 76],
+  // Trattoria dishes and antepastos: enlarged 2x with Real-ESRGAN (x4plus, reduced to 2x).
+  ['ambiente-antepastos@2x.jpg', 'antepastos', [640, 1200, 1800, 2400], 84],
+  ['penne-frutos-do-mar@2x.jpg', 'penne-frutos-do-mar', [560, 960, 1400, 1920], 84],
+  ['canelone-fiorentina@2x.jpg', 'canelone-fiorentina', [560, 960, 1400, 1920], 84],
+  ['fetuccini-polpetone@2x.jpg', 'fetuccini-polpetone', [560, 960, 1400, 1920], 84],
   // The painting enlarged 2x (55% Real-ESRGAN over 45% lanczos, to keep the brush texture).
   ['hero-postal@2x.jpg', 'rua-avanhandava', [1000, 1600, 2400, 3200], 84],
   // The painting's "Pizza · Pasta · Musica" facade, used on the pizzaria pages.
   // From the painting enlarged 2x (55% Real-ESRGAN over 45% lanczos, to keep the brush texture).
   ['hero-postal@2x.jpg', 'pintura-pizza', [420, 840], 84, { left: 770, top: 0, width: 840, height: 1800 }],
-  ['cheesecake.jpg', 'cheesecake', [640], 80],
+  ['cheesecake@2x.jpg', 'cheesecake', [640, 1280], 84],
   // Photos from the official site (famigliamancini.com.br), for the Il Ristorante and Pizzaria pages.
   // Enlarged 2x with Real-ESRGAN (x4plus, reduced to 2x).
   ['ristorante-fachada@2x.jpg', 'ristorante-fachada', [720, 1200, 1800, 2400], 84],
