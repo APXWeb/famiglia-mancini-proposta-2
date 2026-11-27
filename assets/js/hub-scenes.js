@@ -3,14 +3,14 @@
 
 import { revealHeadings } from './reveal.js?v=3d12d618';
 
-export function initScenes({ festoon }) {
+export function initScenes() {
   const { gsap, ScrollTrigger, SplitText } = window;
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
 
-  entrance(gsap, festoon);
+  entrance(gsap);
   document.documentElement.classList.add('motion-ready');
-  entryExit(gsap, festoon);
+  entryExit(gsap);
   if (SplitText) {
     gsap.registerPlugin(SplitText);
     revealHeadings(gsap, SplitText, 'main h2.display, .foot__sign');
@@ -27,8 +27,8 @@ export function initScenes({ festoon }) {
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
 
-/* The family name rises out of the dark while the street's lights come on. */
-function entrance(gsap, festoon) {
+/* The facade comes out of the dark while the family name rises beside it. */
+function entrance(gsap) {
   document.querySelectorAll('[data-entry-line]').forEach((line) => {
     const inner = document.createElement('span');
     inner.className = 'entry__line-inner';
@@ -37,33 +37,23 @@ function entrance(gsap, festoon) {
   });
   const inners = document.querySelectorAll('.entry__line-inner');
   const fades = document.querySelectorAll('[data-entry-fade]');
+  const photo = document.querySelector('[data-entry-media] img');
   gsap.set(inners, { yPercent: 110 });
   gsap.set(fades, { autoAlpha: 0, y: 24 });
+  if (photo) gsap.set(photo, { autoAlpha: 0, scale: 1.06 });
 
-  gsap.timeline({ delay: 0.2 })
-    .add(() => festoon?.lightUp(), 0)
-    .to(inners, { yPercent: 0, duration: 1.6, stagger: 0.18, ease: 'expo.out' }, 0.4)
-    .to(fades, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out' }, 1.1);
+  const tl = gsap.timeline({ delay: 0.15 });
+  if (photo) tl.to(photo, { autoAlpha: 1, scale: 1, duration: 2.2, ease: 'expo.out' }, 0);
+  tl.to(inners, { yPercent: 0, duration: 1.6, stagger: 0.16, ease: 'expo.out' }, 0.35)
+    .to(fades, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.09, ease: 'expo.out' }, 0.9);
 }
 
-function entryExit(gsap, festoon) {
+function entryExit(gsap) {
   const entry = document.querySelector('.entry');
   if (!entry) return;
-  gsap.to('.entry__content', {
-    yPercent: -22,
-    autoAlpha: 0.1,
-    ease: 'none',
-    scrollTrigger: { trigger: entry, start: 'top top', end: 'bottom top', scrub: true },
-  });
-  // The camera drifts through the lights as the entry scrolls away.
-  if (festoon) {
-    window.ScrollTrigger.create({
-      trigger: entry,
-      start: 'top top',
-      end: 'bottom top',
-      onUpdate: (self) => festoon.setProgress(self.progress),
-    });
-  }
+  const scrub = { trigger: entry, start: 'top top', end: 'bottom top', scrub: true };
+  gsap.to('.entry__content', { yPercent: -18, autoAlpha: 0.1, ease: 'none', scrollTrigger: scrub });
+  gsap.to('[data-entry-media]', { yPercent: 12, ease: 'none', scrollTrigger: { ...scrub } });
 }
 
 /* The painting opens from a window into the whole screen, then darkens so

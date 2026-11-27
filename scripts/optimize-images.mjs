@@ -13,6 +13,8 @@ const out = (f) => join(root, 'assets/img', f);
 // A crop is a region of the source in pixels, cut before resizing.
 const jobs = [
   ['hero-facade.jpg', 'fachada', [720, 1200, 1800], 74],
+  // The Trattoria at night (official photo, 907 px square): the group page's entrance.
+  ['fachada-noite.jpg', 'fachada-noite', [640, 907], 82],
   ['ambiente-salao.jpg', 'salao', [720, 1200, 1600], 74],
   ['ambiente-antepastos.jpg', 'antepastos', [640, 1200], 76],
   ['penne-frutos-do-mar.jpg', 'penne-frutos-do-mar', [560, 960], 76],

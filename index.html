@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css?v=136a3d27">
 <link rel="stylesheet" href="assets/css/base.css?v=1382f6d6">
 <link rel="stylesheet" href="assets/css/chrome.css?v=eb765e18">
-<link rel="stylesheet" href="assets/css/hub.css?v=9208c967">
+<link rel="stylesheet" href="assets/css/hub.css?v=d6b09b9b">
 <link rel="stylesheet" href="assets/css/booking.css?v=9257f1a8">
 <link rel="stylesheet" href="assets/css/visit.css?v=4ca79870">
 <script type="application/ld+json">
@@ -139,26 +139,28 @@
 
 <main id="conteudo">
 
-  <!-- Entrada: a família, antes das casas -->
+  <!-- Entrada: a família, antes das casas. A Trattoria de 1980 à noite. -->
   <section class="entry" id="entrada" data-chapter="Entrada">
-    <canvas class="entry__lights" aria-hidden="true" data-festoon></canvas>
+    <figure class="entry__media" data-entry-media>
+      <img src="assets/img/fachada-noite-907.webp"
+           srcset="assets/img/fachada-noite-640.webp 640w, assets/img/fachada-noite-907.webp 907w"
+           sizes="(min-width: 1024px) 68vw, 100vw" width="907" height="907"
+           fetchpriority="high" decoding="async"
+           alt="Fachada da Famiglia Mancini Trattoria à noite, na Rua Avanhandava: o letreiro vermelho “Famiglia Mancini 1980”, a faixa “O sul da Itália nessa cozinha”, a fileira de lâmpadas acesas sobre as janelas de madeira e os bancos na calçada.">
+    </figure>
     <div class="wrap entry__content">
+      <p class="entry__since awning" data-entry-fade><span>Desde <span class="num">1980</span></span></p>
       <h1 class="entry__title display">
         <span class="entry__line" data-entry-line>Famiglia</span>
-        <span class="entry__line" data-entry-line><em>Mancini.</em></span>
+        <span class="entry__line" data-entry-line>Mancini</span>
       </h1>
-      <p class="entry__street awning" data-entry-fade>Rua Avanhandava · Bela Vista · São Paulo</p>
-      <p class="entry__lede lede" data-entry-fade>A Trattoria, o Il Ristorante e a Pizzaria: três casas da família na mesma rua. Escolha por onde entrar.</p>
+      <p class="entry__lede" data-entry-fade>As três casas e a <em class="nowrap">tradição italiana</em><br class="entry__br"> em uma mesma família.</p>
       <div class="entry__actions" data-entry-fade>
-        <a class="btn" href="#casas">Conhecer as casas <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
-        <a class="wire-link" href="#reserva">Reservar uma mesa</a>
+        <a class="btn" href="#reserva">Reservar mesa <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--gold" href="#casas">Conheça as casas</a>
       </div>
+      <div class="entry__flag" aria-hidden="true" data-entry-fade><span></span><i></i><span></span></div>
     </div>
-    <ol class="wrap entry__numbers awning" role="list" data-entry-fade>
-      <li><a href="pizzaria/" data-go="pizzaria"><span class="num">37</span> Pizzaria</a></li>
-      <li><a href="trattoria/" data-go="trattoria"><span class="num">81</span> Trattoria</a></li>
-      <li><a href="il-ristorante/" data-go="ristorante"><span class="num">126</span> Il Ristorante</a></li>
-    </ol>
   </section>
 
   <!-- A rua: a pintura fica, a história passa por cima -->
@@ -383,6 +385,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js?v=73a8d7ab" defer></script>
 <script src="assets/vendor/SplitText.min.js?v=d47024ca" defer></script>
 <script src="assets/vendor/lenis.min.js?v=23ff8e76" defer></script>
-<script type="module" src="assets/js/hub.js?v=9514b74b"></script>
+<script type="module" src="assets/js/hub.js?v=8bbd0b4a"></script>
 </body>
 </html>
