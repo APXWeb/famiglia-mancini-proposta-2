@@ -1,0 +1,4 @@
+{
+  "prompt": "SOURCED, not generated. Photo from the house's official menu PDF (~415 px, assets/source/cardapios). Enlarged with Real-ESRGAN (realesrgan-x4plus, ncnn-vulkan 0.2.5.0), kept at 3x (assets/source/cardapios-up), then resized/re-encoded to WebP (sharp). No content added or removed.",
+  "createdAt": "2026-11-27T20:56:17.849878+00:00"
+}
