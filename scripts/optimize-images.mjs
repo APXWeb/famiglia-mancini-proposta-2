@@ -22,14 +22,18 @@ const jobs = [
   // The painting's "Pizza · Pasta · Musica" facade, used on the pizzaria pages.
   ['hero-postal.jpg', 'pintura-pizza', [420], 82, { left: 385, top: 0, width: 420, height: 900 }],
   ['cheesecake.jpg', 'cheesecake', [640], 80],
+  // Photos from the official site (famigliamancini.com.br), for the Il Ristorante and Pizzaria pages.
+  ['ristorante-fachada.jpg', 'ristorante-fachada', [720, 1200], 78],
+  ['pizzaria-salao.jpg', 'pizzaria-salao', [720, 1200], 78],
   ['mascote.png', 'mascote', [260, 520], 86],
   ['logo-medalhao.png', 'medalhao', [160, 320, 500], 88],
 ];
 
-// Photos taken from the houses' own menu PDFs (Il Ristorante, Pizzaria):
-// small originals, kept at their size.
-const menuPhotos = (await readdir(src('cardapios'))).filter((f) => f.endsWith('.jpg'));
-for (const file of menuPhotos) jobs.push([`cardapios/${file}`, `cardapios/${file.replace(/\.jpg$/, '')}`, [480], 80]);
+// Photos taken from the houses' own menu PDFs (Il Ristorante, Pizzaria). The
+// PDFs only hold ~400 px originals (assets/source/cardapios); the files in
+// assets/source/cardapios-up are those photos enlarged 2x with an AI upscaler.
+const menuPhotos = (await readdir(src('cardapios-up'))).filter((f) => f.endsWith('.jpg'));
+for (const file of menuPhotos) jobs.push([`cardapios-up/${file}`, `cardapios/${file.replace(/\.jpg$/, '')}`, [960], 80]);
 
 await mkdir(out('cardapios'), { recursive: true });
 

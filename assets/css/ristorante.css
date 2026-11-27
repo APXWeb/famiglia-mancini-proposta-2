@@ -97,12 +97,13 @@ html[data-house="ristorante"] {
   gap: var(--gutter);
   margin-top: var(--space-3xl);
 }
-.r-casa__frames .frame-slot--tall { grid-area: tall; }
+.r-casa__frames .frame-slot--tall, .r-casa__frames .frame-photo--tall { grid-area: tall; }
+.r-casa__frames .frame-photo--tall img { aspect-ratio: 3 / 4; object-fit: cover; }
 .r-casa__frames .frame-photo--wide { grid-area: wide; }
 .r-casa__frames .frame-photo--small { grid-area: small; width: 62%; }
 @media (max-width: 760px) {
   .r-casa__frames { grid-template-columns: 1fr; grid-template-areas: "wide" "small" "tall"; }
-  .r-casa__frames .frame-slot--tall { aspect-ratio: 4 / 3; }
+  .r-casa__frames .frame-slot--tall, .r-casa__frames .frame-photo--tall img { aspect-ratio: 4 / 3; }
   .r-casa__frames .frame-photo--small { width: 100%; }
 }
 
