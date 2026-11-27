@@ -44,6 +44,8 @@ const jobs = [
 // (x4plus, kept at 3x).
 const menuPhotos = (await readdir(src('cardapios-up'))).filter((f) => f.endsWith('.jpg'));
 for (const file of menuPhotos) jobs.push([`cardapios-up/${file}`, `cardapios/${file.replace(/\.jpg$/, '')}`, [960], 84]);
+// The Il Ristorante salão also shows large on the house page: a bigger version for retina.
+jobs.push(['cardapios-up/ristorante-salao.jpg', 'cardapios/ristorante-salao', [1359], 84]);
 
 await mkdir(out('cardapios'), { recursive: true });
 
