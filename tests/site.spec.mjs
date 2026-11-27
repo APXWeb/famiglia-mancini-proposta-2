@@ -30,6 +30,21 @@ async function scrollThrough(page) {
   });
 }
 
+// Dishes only: the menus also list the drinks and wines (sections bebidas-*).
+const DISHES = '[data-cat]:not([id^="bebidas-"]) [data-item]';
+
+// Il Ristorante as if it had not published its hours yet (hours: null), to
+// exercise the reservation's "desired time" path for such a house.
+async function withoutRistoranteHours(context) {
+  await context.route(/\/assets\/js\/houses\.js/, async (route) => {
+    const body = await (await route.fetch()).text();
+    const [before, after] = body.split("id: 'ristorante'");
+    const patched = after.replace(/hours: \{[\s\S]*?\n    \},/, 'hours: null,');
+    if (patched === after) throw new Error('houses.js: Il Ristorante hours not found');
+    await route.fulfill({ contentType: 'text/javascript', body: `${before}id: 'ristorante'${patched}` });
+  });
+}
+
 const tomorrowIso = (page) => page.evaluate(() => {
   const d = new Date();
   d.setDate(d.getDate() + 1);
@@ -78,21 +93,27 @@ test.describe('every page', () => {
 });
 
 test.describe('houses stay apart', () => {
-  test('each house shows only its own data; unpublished hours stay open', async ({ page }) => {
+  test('each house shows only its own data and hours', async ({ page }) => {
     await page.goto('/trattoria/');
     const hrefs = await page.evaluate(() => [...document.querySelectorAll('a[href*="wa.me"]')].map((a) => a.href));
     expect(hrefs.length).toBeGreaterThan(0);
     for (const href of hrefs) expect(href).toContain(`wa.me/${WHATSAPP}`);
     await expect(page.locator('.hero [data-status-text]')).toHaveText(/^(Aberto agora · até|Fechado agora · abre)/);
 
-    for (const [path, no] of [['/il-ristorante/', '126'], ['/pizzaria/', '37']]) {
+    for (const [path, no, phone] of [['/il-ristorante/', '126', '(11) 3258-8510'], ['/pizzaria/', '37', '(11) 3231-0033']]) {
       await page.goto(path);
-      // The Trattoria's e-mail, hours and status never leak into another house.
-      await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
-      await expect(page.locator('[data-hours]')).toHaveCount(0);
-      await expect(page.locator('[data-status]:visible')).toHaveCount(0);
-      await expect(page.locator('#visita .slot')).toHaveCount(1);
-      await expect(page.locator('#visita .slot')).toContainText('horários');
+      const visit = page.locator('#visita');
+      // Its own e-mail, phone and (provisional) hours; never the Trattoria's.
+      const mails = await page.evaluate(() => [...document.querySelectorAll('a[href^="mailto:"]')].map((a) => a.getAttribute('href')));
+      expect(mails).toEqual(['mailto:atendimento@famigliamancini.com.br']);
+      await expect(visit).toContainText(phone);
+      await expect(visit.locator('[data-hours] tr')).toHaveCount(2);
+      await expect(visit.locator('[data-hours]')).toContainText('Domingo a quarta');
+      await expect(visit.locator('[data-hours]')).toContainText('11h30 às 23h');
+      await expect(visit.locator('[data-hours]')).not.toContainText('02h30');
+      await expect(visit).toContainText('Horários provisórios, a confirmar com a casa.');
+      await expect(page.locator('[data-status]:visible')).toHaveCount(1);
+      await expect(page.locator('[data-status-text]').first()).toHaveText(/^(Aberto agora · até|Fechado agora · abre)/);
       await expect(page.locator('#visita address')).toContainText(`Rua Avanhandava, ${no}`);
       await expect(page.locator('#visita a[href*="wa.me"]')).toHaveAttribute('href', new RegExp(WHATSAPP));
       // Its own menu, by category.
@@ -111,9 +132,10 @@ test.describe('houses stay apart', () => {
 
     await page.getByRole('tab', { name: /Il Ristorante/ }).click();
     await expect(panel).toContainText('Rua Avanhandava, 126');
-    await expect(panel.locator('[data-hours]')).toHaveCount(0);
-    await expect(panel.locator('a[href^="mailto:"]')).toHaveCount(0);
-    await expect(panel.locator('.slot')).toContainText('horários');
+    await expect(panel).toContainText('(11) 3258-8510');
+    await expect(panel.locator('[data-hours] tr')).toHaveCount(2);
+    await expect(panel.locator('a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:atendimento@famigliamancini.com.br');
+    await expect(panel).not.toContainText('reservas@');
 
     // Arrow keys move along the street.
     await page.keyboard.press('ArrowLeft');
@@ -138,7 +160,14 @@ test.describe('houses stay apart', () => {
         sundaySlots: slotsFor(t, 0).length,
         lastFridaySlot: slotsFor(t, 5).at(-1),
         table: hoursTable(t).map((r) => `${r.label}: ${r.text}`),
-        ristorante: openStatus(houseById('ristorante')),
+        ristorante: {
+          wednesdayLate: openStatus(houseById('ristorante'), new Date('2026-10-07T23:30:00-03:00')).label,
+          thursdayLate: openStatus(houseById('ristorante'), new Date('2026-10-08T23:30:00-03:00')).label,
+          saturdayAfterMidnight: openStatus(houseById('ristorante'), new Date('2026-10-10T00:30:00-03:00')).label,
+          sundaySlots: slotsFor(houseById('ristorante'), 0).length,
+          table: hoursTable(houseById('ristorante')).map((r) => `${r.label}: ${r.text}`),
+        },
+        pizzariaTable: hoursTable(houseById('pizzaria')).map((r) => `${r.label}: ${r.text}`),
       };
     });
     expect(results.fridayNight).toBe('Aberto agora · até 02h30');
@@ -149,12 +178,20 @@ test.describe('houses stay apart', () => {
     expect(results.sundaySlots).toBe(25);
     expect(results.lastFridaySlot).toBe(26 * 60);
     expect(results.table).toEqual(['Domingo: 11h30 às 00h', 'Segunda a quarta: 11h30 às 01h', 'Quinta: 11h30 às 01h30', 'Sexta e sábado: 11h30 às 02h30']);
-    expect(results.ristorante).toBeNull();
+    // The other houses keep their own (provisional) hours.
+    expect(results.ristorante).toEqual({
+      wednesdayLate: 'Fechado agora · abre amanhã às 11h30',
+      thursdayLate: 'Aberto agora · até 00h',
+      saturdayAfterMidnight: 'Fechado agora · abre às 11h30',
+      sundaySlots: 23,
+      table: ['Domingo a quarta: 11h30 às 23h', 'Quinta a sábado: 11h30 às 00h'],
+    });
+    expect(results.pizzariaTable).toEqual(results.ristorante.table);
   });
 });
 
 test.describe('reservation', () => {
-  test('central reservation: house first; desired time where hours are unpublished, its own slots where they are', async ({ page, context }) => {
+  test('central reservation: house first, then the time slots of that house', async ({ page, context }) => {
     await context.route(/https:\/\/wa\.me\/.*/, (route) => route.fulfill({ contentType: 'text/plain', body: 'whatsapp' }));
     await page.goto('/#reserva');
     const app = page.locator('[data-booking]');
@@ -164,27 +201,27 @@ test.describe('reservation', () => {
     await app.getByRole('button', { name: /Enviar pedido/ }).click();
     await expect(page.locator('#bk-house-error')).toHaveText('Escolha em qual casa quer reservar.');
 
-    // Il Ristorante has no published hours: the guest writes the time they want.
+    // Il Ristorante: its own hours, so its own time slots.
     await app.locator('label', { hasText: 'Il Ristorante' }).click();
     await expect(section).toHaveAttribute('data-theme', 'ristorante');
-    await expect(page.locator('#bk-time')).toBeHidden();
-    await expect(page.locator('#bk-time-wish')).toBeVisible();
-    await expect(app.locator('label[for="bk-time-wish"]')).toContainText('Horário desejado');
+    await expect(page.locator('#bk-time-wish')).toBeHidden();
     await page.locator('#bk-date').fill(await tomorrowIso(page));
     await page.locator('#bk-date').dispatchEvent('change');
-    await page.locator('#bk-time-wish').fill('20:30');
+    await expect(page.locator('#bk-time')).toBeEnabled();
+    await expect(page.locator('#bk-time option').nth(1)).toHaveText('11:30');
+    await page.locator('#bk-time').selectOption('780');
     await page.locator('#bk-name').fill('Teste Ristorante');
     await page.locator('#bk-phone').fill('11987654321');
-    await expect(app.locator('[data-sum="time"]')).toHaveText('20:30');
-    const wishPopup = context.waitForEvent('page');
+    await expect(app.locator('[data-sum="time"]')).toHaveText('13:00');
+    const ristPopup = context.waitForEvent('page');
     await app.getByRole('button', { name: /Enviar pedido/ }).click();
-    const wish = await wishPopup;
-    const wishUrl = decodeURIComponent(wish.url());
-    expect(wishUrl).toContain('Nova reserva pelo site · Il Ristorante');
-    expect(wishUrl).toContain('Horário desejado: 20:30');
-    await wish.close();
+    const rist = await ristPopup;
+    const ristUrl = decodeURIComponent(rist.url());
+    expect(ristUrl).toContain('Nova reserva pelo site · Il Ristorante');
+    expect(ristUrl).toContain('Horário: 13:00');
+    await rist.close();
     await expect(page.locator('.ticket').first()).toContainText('Il Ristorante · nº 126');
-    await expect(page.locator('.ticket').first()).toContainText('por volta das 20:30');
+    await expect(page.locator('.ticket').first()).toContainText('13:00');
     await page.locator('[data-bk-done-new]').click();
 
     // Switching to the Trattoria brings back its own time slots.
@@ -238,6 +275,38 @@ test.describe('reservation', () => {
     await expect(page.locator('.ticket')).toHaveCount(1);
   });
 
+  test('a house without published hours asks for the desired time', async ({ page, context }) => {
+    await withoutRistoranteHours(context);
+    await context.route(/https:\/\/wa\.me\/.*/, (route) => route.fulfill({ contentType: 'text/plain', body: 'whatsapp' }));
+    await page.goto('/#reserva');
+    const app = page.locator('[data-booking]');
+    await app.locator('label', { hasText: 'Il Ristorante' }).click();
+    await expect(page.locator('#bk-time')).toBeHidden();
+    await expect(page.locator('#bk-time-wish')).toBeVisible();
+    await expect(app.locator('label[for="bk-time-wish"]')).toContainText('Horário desejado');
+    await page.locator('#bk-date').fill(await tomorrowIso(page));
+    await page.locator('#bk-date').dispatchEvent('change');
+    await page.locator('#bk-time-wish').fill('20:30');
+    await page.locator('#bk-name').fill('Teste Ristorante');
+    await page.locator('#bk-phone').fill('11987654321');
+    await expect(app.locator('[data-sum="time"]')).toHaveText('20:30');
+    const wishPopup = context.waitForEvent('page');
+    await app.getByRole('button', { name: /Enviar pedido/ }).click();
+    const wish = await wishPopup;
+    const wishUrl = decodeURIComponent(wish.url());
+    expect(wishUrl).toContain('Nova reserva pelo site · Il Ristorante');
+    expect(wishUrl).toContain('Horário desejado: 20:30');
+    await wish.close();
+    await expect(page.locator('.ticket').first()).toContainText('Il Ristorante · nº 126');
+    await expect(page.locator('.ticket').first()).toContainText('por volta das 20:30');
+
+    // The house page says the hours are still to come, instead of inventing them.
+    await page.goto('/il-ristorante/');
+    await expect(page.locator('#visita [data-hours]')).toHaveCount(0);
+    await expect(page.locator('[data-status]:visible')).toHaveCount(0);
+    await expect(page.locator('#visita .slot')).toContainText('horários');
+  });
+
   test('each house page opens the reservation on its own house', async ({ page }) => {
     for (const [path, theme] of [['/trattoria/', 'trattoria'], ['/il-ristorante/', 'ristorante'], ['/pizzaria/', 'pizzaria']]) {
       await page.goto(path);
@@ -270,7 +339,7 @@ test.describe('journey through the family', () => {
     // 3-4. Its own menu.
     await page.locator('#cardapio').getByRole('link', { name: 'Abrir o cardápio' }).click();
     await expect(page).toHaveURL(/\/trattoria\/cardapio\.html$/);
-    await expect(page.locator('[data-item]')).toHaveCount(150);
+    await expect(page.locator(DISHES)).toHaveCount(150);
 
     // 5. Reservation, already on the Trattoria.
     await page.locator('.menu-close').getByRole('link', { name: /Reservar mesa/ }).click();
@@ -332,8 +401,11 @@ test.describe('cardápio da Trattoria', () => {
   test('lists the full menu and searches it', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto('/trattoria/cardapio.html');
-    await expect(page.locator('[data-item]')).toHaveCount(150);
-    await expect(page.locator('[data-cat]')).toHaveCount(12);
+    // 150 dishes in 12 sections, then drinks and wines in 5 more.
+    await expect(page.locator(DISHES)).toHaveCount(150);
+    await expect(page.locator('[data-item]')).toHaveCount(515);
+    await expect(page.locator('[data-cat]')).toHaveCount(17);
+    await expect(page.locator('[data-cat][id^="bebidas-"]')).toHaveCount(5);
 
     const search = page.getByLabel('Buscar no cardápio');
     await search.fill('bacalhau');
@@ -343,7 +415,7 @@ test.describe('cardápio da Trattoria', () => {
     await search.fill('xyzzy');
     await expect(page.locator('[data-search-empty]')).toBeVisible();
     await page.locator('[data-search-reset]').click();
-    await expect(page.locator('[data-item]:visible')).toHaveCount(150);
+    await expect(page.locator('[data-item]:visible')).toHaveCount(515);
     expect(errors).toEqual([]);
   });
 
@@ -367,15 +439,18 @@ test.describe('cardápio da Trattoria', () => {
 });
 
 test.describe('cardápios do Il Ristorante e da Pizzaria', () => {
-  for (const [path, items, cats, checks] of [
-    ['/il-ristorante/cardapio.html', 134, 13, [['086', 'R$ 165,00'], ['093', 'R$ 210,00'], ['999', 'R$ 27,00'], ['058', 'R$ 169,00']]],
-    ['/pizzaria/cardapio.html', 167, 12, [['138', 'R$ 127 / R$ 105'], ['2312', 'R$ 138 / R$ 120'], ['2292', 'R$ 169,00'], ['1543', 'R$ 155,00']]],
+  // [page, dishes, all items with drinks and wines, sections, price checks]
+  for (const [path, dishes, items, cats, checks] of [
+    ['/il-ristorante/cardapio.html', 134, 529, 18, [['086', 'R$ 165,00'], ['093', 'R$ 210,00'], ['999', 'R$ 27,00'], ['058', 'R$ 169,00']]],
+    ['/pizzaria/cardapio.html', 167, 528, 17, [['138', 'R$ 127 / R$ 105'], ['2312', 'R$ 138 / R$ 120'], ['2292', 'R$ 169,00'], ['1543', 'R$ 155,00']]],
   ]) {
     test(`${path} lists the official menu and searches it`, async ({ page }) => {
       const errors = collectErrors(page);
       await page.goto(path);
+      await expect(page.locator(DISHES)).toHaveCount(dishes);
       await expect(page.locator('[data-item]')).toHaveCount(items);
       await expect(page.locator('[data-cat]')).toHaveCount(cats);
+      await expect(page.locator('[data-cat][id^="bebidas-"]')).toHaveCount(5);
       for (const [no, price] of checks) {
         const row = page.locator('[data-item]', { has: page.locator('.carta__no', { hasText: new RegExp(`^${no}$`) }) }).first();
         await expect(row).toContainText(price);
